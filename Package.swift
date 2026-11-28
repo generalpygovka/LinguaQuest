@@ -4,6 +4,10 @@ import PackageDescription
 
 let package = Package(
     name: "LinguaQuest",
+    platforms: [
+        .macOS(.v12),
+        .iOS(.v15)
+    ],
     products: [
         .library(
             name: "LinguaQuestCore",
@@ -25,7 +29,6 @@ let package = Package(
         .testTarget(
             name: "LinguaQuestCoreTests",
             dependencies: ["LinguaQuestCore"]
-        
         )
     ]
 )
