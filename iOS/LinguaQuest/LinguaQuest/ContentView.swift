@@ -7,18 +7,21 @@ struct ContentView: View {
     @StateObject private var router = AppRouter()
     @StateObject private var catalog: LessonCatalogViewModel
     @StateObject private var progressStore: LessonProgressStore
-
+    private let dictionaryService: any DictionaryService
+    
     @State private var alertMessage = ""
     @State private var isAlertPresented = false
 
     init(
         catalog: LessonCatalogViewModel,
-        progressStore: LessonProgressStore
+        progressStore: LessonProgressStore,
+        dictionaryService: any DictionaryService
     ) {
         _catalog = StateObject(wrappedValue: catalog)
         _progressStore = StateObject(
             wrappedValue: progressStore
         )
+        self.dictionaryService = dictionaryService
     }
 
     var body: some View {
@@ -86,6 +89,13 @@ struct ContentView: View {
         for route: AppRoute
     ) -> some View {
         switch route {
+        case .word(let word):
+            WordDetailsView(
+                word: word,
+                service: dictionaryService
+            )
+            .id(word)
+            
         case .lesson(let lessonID):
             if let viewModel = progressStore.viewModel(
                 for: lessonID
@@ -97,6 +107,9 @@ struct ContentView: View {
                             lessonID: lessonID,
                             viewModel: viewModel
                         )
+                    },
+                    onOpenWord: { word in
+                        router.openWord(word)
                     }
                 )
                 .navigationTitle("Урок")
