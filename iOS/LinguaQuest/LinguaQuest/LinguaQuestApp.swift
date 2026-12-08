@@ -8,7 +8,7 @@ struct LinguaQuestApp: App {
     private let progressStore: LessonProgressStore
     private let startupError: String?
     private let dictionaryService: any DictionaryService =
-        DemoDictionaryService()
+        URLSessionDictionaryService()
     
     init() {
         let checker: any AnswerChecking = LoggingAnswerChecker(
