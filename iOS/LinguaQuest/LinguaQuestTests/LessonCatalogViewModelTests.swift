@@ -202,7 +202,7 @@ final class LessonCatalogViewModelTests: XCTestCase {
 
         XCTAssertNotNil(viewModel.errorMessage)
 
-        try actualRepository.renameLesson(
+        _ = try actualRepository.renameLesson(
             id: before[0].id,
             title: "Назва після оновлення"
         )
