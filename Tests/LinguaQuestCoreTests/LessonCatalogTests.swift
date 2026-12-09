@@ -31,7 +31,7 @@ final class LessonCatalogTests: XCTestCase {
         let firstLoad = try repository.loadLessons()
         let secondLoad = try repository.loadLessons()
 
-        XCTAssertEqual(firstLoad.count, 2)
+        XCTAssertEqual(firstLoad.count, 4)
 
         XCTAssertEqual(
             firstLoad.map { $0.id },
@@ -40,12 +40,12 @@ final class LessonCatalogTests: XCTestCase {
 
         XCTAssertEqual(
             Set(firstLoad.map { $0.id }).count,
-            2
+            4
         )
 
         XCTAssertEqual(
             firstLoad.map { $0.questionCount },
-            [3, 3]
+            [3, 3, 3, 3]
         )
     }
 

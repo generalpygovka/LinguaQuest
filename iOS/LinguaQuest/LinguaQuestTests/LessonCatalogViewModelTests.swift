@@ -30,7 +30,10 @@ final class LessonCatalogViewModelTests: XCTestCase {
 
         viewModel.loadLessons()
 
-        XCTAssertEqual(viewModel.lessons.count, 2)
+        XCTAssertEqual(
+            viewModel.lessons.count,
+            expectedLessons.count
+        )
 
         XCTAssertEqual(
             viewModel.lessons.map { $0.id },

@@ -43,37 +43,74 @@ public final class InMemoryLessonCatalogRepository:
         try self.init(
             lessons: [
                 Lesson.beginner(),
+
                 Lesson(
                     title: "Англійська в подорожі",
                     questions: [
                         Question(
                             word: "airport",
-                            options: [
-                                "аеропорт",
-                                "готель",
-                                "квиток"
-                            ],
+                            options: ["аеропорт", "готель", "квиток"],
                             correctAnswerIndex: 0,
                             hint: "Звідси вилітають літаки."
                         ),
                         Question(
                             word: "ticket",
-                            options: [
-                                "валіза",
-                                "квиток",
-                                "потяг"
-                            ],
+                            options: ["валіза", "квиток", "потяг"],
                             correctAnswerIndex: 1,
                             hint: "Його купують для поїздки."
                         ),
                         Question(
                             word: "hotel",
-                            options: [
-                                "вокзал",
-                                "парк",
-                                "готель"
-                            ],
+                            options: ["вокзал", "парк", "готель"],
                             correctAnswerIndex: 2
+                        )
+                    ]
+                ),
+
+                Lesson(
+                    title: "Тварини",
+                    questions: [
+                        Question(
+                            word: "cat",
+                            options: ["кіт", "собака", "птах"],
+                            correctAnswerIndex: 0,
+                            hint: "Ця домашня тварина муркоче."
+                        ),
+                        Question(
+                            word: "dog",
+                            options: ["кінь", "собака", "риба"],
+                            correctAnswerIndex: 1,
+                            hint: "Ця тварина гавкає."
+                        ),
+                        Question(
+                            word: "bird",
+                            options: ["миша", "кіт", "птах"],
+                            correctAnswerIndex: 2,
+                            hint: "Має пір’я та крила."
+                        )
+                    ]
+                ),
+
+                Lesson(
+                    title: "Їжа та напої",
+                    questions: [
+                        Question(
+                            word: "bread",
+                            options: ["хліб", "молоко", "сир"],
+                            correctAnswerIndex: 0,
+                            hint: "Його печуть із борошна."
+                        ),
+                        Question(
+                            word: "water",
+                            options: ["чай", "вода", "сік"],
+                            correctAnswerIndex: 1,
+                            hint: "Прозора рідина, яку ми п’ємо щодня."
+                        ),
+                        Question(
+                            word: "milk",
+                            options: ["кава", "суп", "молоко"],
+                            correctAnswerIndex: 2,
+                            hint: "Білий напій, який додають до пластівців."
                         )
                     ]
                 )
