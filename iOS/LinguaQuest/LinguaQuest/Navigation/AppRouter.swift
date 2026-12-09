@@ -16,6 +16,11 @@ final class AppRouter: ObservableObject {
         path = [.result(result)]
     }
 
+    func openWord(_ word: String) {
+        sheet = nil
+        path.append(.word(word))
+    }
+
     func openEditor(lessonID: UUID) {
         sheet = .editLesson(lessonID)
     }

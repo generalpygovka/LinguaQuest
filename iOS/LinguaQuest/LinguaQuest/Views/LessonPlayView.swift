@@ -6,6 +6,7 @@ struct LessonPlayView: View {
     @ObservedObject var viewModel: LessonViewModel
 
     let onCompleted: () -> Void
+    let onOpenWord: (String) -> Void
 
     @Environment(\.accessibilityReduceMotion)
     private var reduceMotion
@@ -109,6 +110,11 @@ struct LessonPlayView: View {
             }
 
             if viewModel.questionFinished {
+                Button("Про слово") {
+                    onOpenWord(question.word)
+                }
+                .buttonStyle(.bordered)
+
                 Button(viewModel.nextButtonTitle) {
                     viewModel.nextQuestion()
 

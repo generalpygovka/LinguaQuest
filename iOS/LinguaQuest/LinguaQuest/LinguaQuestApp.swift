@@ -7,7 +7,9 @@ struct LinguaQuestApp: App {
     private let catalog: LessonCatalogViewModel?
     private let progressStore: LessonProgressStore
     private let startupError: String?
-
+    private let dictionaryService: any DictionaryService =
+        URLSessionDictionaryService()
+    
     init() {
         let checker: any AnswerChecking = LoggingAnswerChecker(
             wrapping: AnswerChecker(),
@@ -54,7 +56,8 @@ struct LinguaQuestApp: App {
             if let catalog = catalog {
                 ContentView(
                     catalog: catalog,
-                    progressStore: progressStore
+                    progressStore: progressStore,
+                    dictionaryService: dictionaryService
                 )
             } else {
                 VStack(alignment: .leading, spacing: 16) {
